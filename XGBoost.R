@@ -1,25 +1,20 @@
-# parameters
-PARAM_PATH_TRAIN <- "./data_input/train.csv"
-PARAM_PATH_TEST <- "./data_input/test.csv"
-PARAM_SEED <- 1234
-PARAM_PERCENTAGE_TRAIN <- 0.8
-PARAM_LABEL <- "claim"
-PARAM_IDENTIFIER <- "id"
-PARAM_MODEL_NAME <- "XGBoost"
-
 # libraries
 library(data.table)
 library(xgboost)     # https://xgboost.readthedocs.io/en/latest/parameter.html
 
+# parameters
+source('functions.R')
+loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
+
 # the code
-trainDT_source <- fread(file = PARAM_PATH_TRAIN, verbose = F)
-testDT_source <- fread(file = PARAM_PATH_TEST, verbose = F)
+trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
+testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F)
 
 # -------- TRAIN & TEST -------- #
 set.seed(PARAM_SEED)
 
 # split train & test
-rowsTrainData <- round(nrow(trainDT_source) * PARAM_PERCENTAGE_TRAIN, digits=0)
+rowsTrainData <- round(nrow(trainDT_source) * as.numeric(PARAM_PERCENTAGE_TRAIN), digits=0)
 trainDT <- trainDT_source[1:rowsTrainData,]
 testDT <- trainDT_source[(rowsTrainData+1):nrow(trainDT_source),]
 
@@ -33,6 +28,7 @@ xgBoostModel <- xgb.train(data = xgbTrainData,
                                        eval_metric = "auc"),
                           watchlist = list(train = xgbTrainData,
                                            test = xgbTestData),
+                          nrounds = 3,
                           early_stopping_rounds = 100
                           )
 
@@ -61,7 +57,7 @@ prediction <- predict(object = xgBoostModelFull,
 pred <- data.table()[, (PARAM_IDENTIFIER) := testDT_source[,.SD,.SDcols=c(PARAM_IDENTIFIER)]][, (PARAM_LABEL) := prediction]
 
 fwrite(x = pred, 
-       file = paste0("./data_output/",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".csv"),
+       file = paste0("./data_output/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".csv"),
        append = F,
        quote = F,
        row.names = F)

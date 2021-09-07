@@ -1,15 +1,10 @@
-# parameters
-PARAM_PATH_TRAIN <- "./data_input/train.csv"
-PARAM_PATH_TEST <- "./data_input/test.csv"
-PARAM_SEED <- 1234
-PARAM_PERCENTAGE_TRAIN <- 0.8
-PARAM_LABEL <- "claim"
-PARAM_IDENTIFIER <- "id"
-PARAM_MODEL_NAME <- "LightGBM"
-
 # libraries
 library(data.table)
 library(lightgbm)       # https://lightgbm.readthedocs.io/en/latest/Parameters.html
+
+# parameters
+source('functions.R')
+loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
 
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, verbose = F)
