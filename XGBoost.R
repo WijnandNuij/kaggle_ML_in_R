@@ -33,8 +33,7 @@ xgBoostModel <- xgb.train(data = xgbTrainData,
                                        eval_metric = "auc"),
                           watchlist = list(train = xgbTrainData,
                                            test = xgbTestData),
-                          early_stopping_rounds = 100,
-                          nrounds = 3
+                          early_stopping_rounds = 100
                           )
 
 
