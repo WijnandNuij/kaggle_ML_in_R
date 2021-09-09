@@ -13,18 +13,23 @@ testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F
 
 # -------- TRAIN & TEST -------- #
 set.seed(PARAM_SEED)
- 
+
+# determine factor cols
+indexFactorCols <- which(sapply(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)],is.factor))
+
 # split train & test
 rowsTrainData <- round(nrow(trainDT_source) * as.numeric(PARAM_PERCENTAGE_TRAIN), digits=0)
 trainDT <- trainDT_source[1:rowsTrainData,]
 testDT <- trainDT_source[(rowsTrainData+1):nrow(trainDT_source),]
 
 trainGbmDataset <- lgb.Dataset(data = data.matrix(trainDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                               label = as.numeric(unlist(trainDT[,.SD,.SDcols=c(PARAM_LABEL)]))
+                               label = as.numeric(unlist(trainDT[,.SD,.SDcols=c(PARAM_LABEL)])),
+                               categorical_feature = indexFactorCols
                                )
 
 testGbmDataset <- lgb.Dataset(data = data.matrix(testDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                              label = as.numeric(unlist(testDT[,.SD,.SDcols=c(PARAM_LABEL)]))
+                              label = as.numeric(unlist(testDT[,.SD,.SDcols=c(PARAM_LABEL)])),
+                              categorical_feature = indexFactorCols
                               )
 
 gbmModel <- lgb.train(data = trainGbmDataset,
@@ -43,7 +48,9 @@ gc()
 numberOfRounds <- gbmModel$best_iter
 
 trainFullGbmDataset <- lgb.Dataset(data = data.matrix(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                                   label = as.numeric(unlist(trainDT_source[,.SD,.SDcols=c(PARAM_LABEL)])))
+                                   label = as.numeric(unlist(trainDT_source[,.SD,.SDcols=c(PARAM_LABEL)])),
+                                   categorical_feature = indexFactorCols
+                                   )
 
 gbmModelFull <- lgb.train(data = trainGbmDataset,
                           obj = "binary",

@@ -14,16 +14,21 @@ testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F
 # -------- TRAIN & TEST -------- #
 set.seed(as.numeric(PARAM_SEED))
 
+# determine factor cols
+indexFactorCols <- which(sapply(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)],is.factor))
+
 # split train & test
 rowsTrainData <- round(nrow(trainDT_source) * as.numeric(PARAM_PERCENTAGE_TRAIN), digits=0)
 trainDT <- trainDT_source[1:rowsTrainData,]
 testDT <- trainDT_source[(rowsTrainData+1):nrow(trainDT_source),]
 
 train_pool <- catboost.load_pool(data = data.matrix(trainDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                                 label = as.numeric(unlist(trainDT[,.SD,.SDcols=c(PARAM_LABEL)]))
+                                 label = as.numeric(unlist(trainDT[,.SD,.SDcols=c(PARAM_LABEL)])),
+                                 cat_features = indexFactorCols-1
                                  )
 test_pool <- catboost.load_pool(data = data.matrix(testDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                                label = as.numeric(unlist(testDT[,.SD,.SDcols=c(PARAM_LABEL)]))
+                                label = as.numeric(unlist(testDT[,.SD,.SDcols=c(PARAM_LABEL)])),
+                                cat_features = indexFactorCols-1
                                 )
 
 catBoostModel <- catboost.train(learn_pool = train_pool,
@@ -46,7 +51,8 @@ gc()
 numberOfRounds <- catBoostModel$tree_count
 
 trainFull_pool <- catboost.load_pool(data = data.matrix(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
-                                     label = as.numeric(unlist(trainDT_source[,.SD,.SDcols=c(PARAM_LABEL)]))
+                                     label = as.numeric(unlist(trainDT_source[,.SD,.SDcols=c(PARAM_LABEL)])),
+                                     cat_features = indexFactorCols-1
                                      )
 
 catBoostModelFull <- catboost.train(learn_pool = trainFull_pool,
@@ -60,7 +66,8 @@ catBoostModelFull <- catboost.train(learn_pool = trainFull_pool,
 
 # -------- PREDICT ON TESTSET -------- #
 
-testFull_pool <- catboost.load_pool(data = data.matrix(testDT_source[,.SD,.SDcols=!c(PARAM_IDENTIFIER)]))
+testFull_pool <- catboost.load_pool(data = data.matrix(testDT_source[,.SD,.SDcols=!c(PARAM_IDENTIFIER)]),
+                                    cat_features = indexFactorCols-1)
 
 prediction <- catboost.predict(model = catBoostModelFull,
                                pool = testFull_pool,
