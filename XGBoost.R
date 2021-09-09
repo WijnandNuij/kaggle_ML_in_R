@@ -11,7 +11,11 @@ loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
 testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F)
 
-# Feature engineering
+# Feature engineering: add feature numNA
+addNumNAPerRow(aDT = trainDT_source)
+addNumNAPerRow(aDT = testDT_source)
+
+# Feature engineering: fill NA with mean (per column)
 fillNAwithMean(aDT = trainDT_source)
 fillNAwithMean(aDT = testDT_source)
 

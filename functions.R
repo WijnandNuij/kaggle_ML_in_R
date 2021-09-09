@@ -21,3 +21,8 @@ fillNAwithMean <- function(aDT)
   
   aDT
 }
+
+addNumNAPerRow <- function(aDT)
+{
+  aDT[, numNA := sum(is.na(.SD)), by = 1:nrow(aDT)]
+}
