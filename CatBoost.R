@@ -7,6 +7,13 @@ source('functions.R')
 #loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
 loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
 
+# log file
+sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
+     append = F, 
+     type = "output",
+     split = T)
+sink(stdout(), type = "message")
+
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
 testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F)
@@ -90,5 +97,6 @@ fwrite(x = pred,
        row.names = F)
 
 gc()
+sink()
 
 # -------- THE END -------- #

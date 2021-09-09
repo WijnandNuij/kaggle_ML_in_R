@@ -4,8 +4,15 @@ library(lightgbm)       # https://lightgbm.readthedocs.io/en/latest/Parameters.h
 
 # parameters
 source('functions.R')
-#loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
-loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
+loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
+#loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
+
+# log file
+sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
+     append = F, 
+     type = "output",
+     split = T)
+sink(stdout(), type = "message")
 
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
@@ -44,7 +51,7 @@ gbmModel <- lgb.train(data = trainGbmDataset,
                       obj = "binary",
                       params = list(metric = "auc"),
                       valids = list(test = testGbmDataset),
-                      nrounds = 5000,
+                      nrounds = 50000,
                       early_stopping_rounds = 100,
                       verbose = 1)
 
@@ -65,7 +72,6 @@ gbmModelFull <- lgb.train(data = trainGbmDataset,
                           params = list(metric = "auc"),
                           nrounds = gbmModel$best_iter,
                           verbose = 1)
-gc()
 
 
 
@@ -82,5 +88,7 @@ fwrite(x = pred,
        quote = F,
        row.names = F)
 
+gc()
+sink()
 
 # -------- THE END -------- #
