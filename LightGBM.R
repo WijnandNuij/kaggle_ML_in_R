@@ -5,7 +5,7 @@ library(lightgbm)       # https://lightgbm.readthedocs.io/en/latest/Parameters.h
 # parameters
 source('functions.R')
 #loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
-loadProperties(propertiesPath = "./Kaggle_Tab_Titanic.properties")
+loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
 
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
