@@ -4,8 +4,8 @@ library(xgboost)     # https://xgboost.readthedocs.io/en/latest/parameter.html
 
 # parameters
 source('functions.R')
-#loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
-loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
+loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
+#loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
 
 # log file
 sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
@@ -25,6 +25,9 @@ addNumNAPerRow(aDT = testDT_source)
 # Feature engineering: fill NA with mean (per column)
 fillNAwithMean(aDT = trainDT_source)
 fillNAwithMean(aDT = testDT_source)
+
+print(str(trainDT_source))
+print(str(testDT_source))
 
 # -------- TRAIN & TEST -------- #
 set.seed(PARAM_SEED)

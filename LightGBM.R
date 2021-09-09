@@ -26,6 +26,9 @@ addNumNAPerRow(aDT = testDT_source)
 fillNAwithMean(aDT = trainDT_source)
 fillNAwithMean(aDT = testDT_source)
 
+print(str(trainDT_source))
+print(str(testDT_source))
+
 # -------- TRAIN & TEST -------- #
 set.seed(PARAM_SEED)
 
