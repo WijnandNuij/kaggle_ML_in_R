@@ -6,3 +6,18 @@ loadProperties <- function(propertiesPath)
   propNamedList <- setNames(as.list(propDT$V2), propDT$V1)
   list2env(x = propNamedList, envir = .GlobalEnv)
 }
+
+fillNAwithMean <- function(aDT)
+{
+  colNamesNumeric <- names(which(sapply(aDT,is.numeric)))
+  
+  aDT[, (colNamesNumeric) := lapply(colNamesNumeric, function(x)
+  {
+    x <- get(x)
+    x[is.na(x)] <- mean(x, na.rm = T)
+    x
+  }
+  )]
+  
+  aDT
+}
