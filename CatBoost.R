@@ -4,8 +4,8 @@ library(catboost)     # https://catboost.ai/docs/concepts/r-reference_catboost-t
 
 # parameters
 source('functions.R')
-#loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
-loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
+loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
+#loadProperties(propertiesPath = "./Kaggle_Titanic.properties")
 
 # log file
 sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
