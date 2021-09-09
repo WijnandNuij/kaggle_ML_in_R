@@ -4,8 +4,8 @@ library(xgboost)     # https://xgboost.readthedocs.io/en/latest/parameter.html
 
 # parameters
 source('functions.R')
-loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
-#loadProperties(propertiesPath = "./Kaggle_Tab_Titanic.properties")
+#loadProperties(propertiesPath = "./Kaggle_Tab_sep2021.properties")
+loadProperties(propertiesPath = "./Kaggle_Tab_Titanic.properties")
 
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
@@ -19,9 +19,9 @@ rowsTrainData <- round(nrow(trainDT_source) * as.numeric(PARAM_PERCENTAGE_TRAIN)
 trainDT <- trainDT_source[1:rowsTrainData,]
 testDT <- trainDT_source[(rowsTrainData+1):nrow(trainDT_source),]
 
-xgbTrainData <- xgb.DMatrix(data = as.matrix(trainDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
+xgbTrainData <- xgb.DMatrix(data = data.matrix(trainDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
                             label = as.numeric(unlist(trainDT[,.SD,.SDcols=c(PARAM_LABEL)])))
-xgbTestData <- xgb.DMatrix(data = as.matrix(testDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
+xgbTestData <- xgb.DMatrix(data = data.matrix(testDT[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
                            label = as.numeric(unlist(testDT[,.SD,.SDcols=c(PARAM_LABEL)])))
 
 xgBoostModel <- xgb.train(data = xgbTrainData,
@@ -38,7 +38,7 @@ xgBoostModel <- xgb.train(data = xgbTrainData,
 
 numberOfRounds <- xgBoostModel$best_iteration
 
-xgbTrainDataFull <- xgb.DMatrix(data = as.matrix(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
+xgbTrainDataFull <- xgb.DMatrix(data = data.matrix(trainDT_source[,.SD,.SDcols=!c(PARAM_LABEL,PARAM_IDENTIFIER)]),
                                 label = as.numeric(unlist(trainDT_source[,.SD,.SDcols=c(PARAM_LABEL)])))
 
 xgBoostModelFull <- xgb.train(data = xgbTrainDataFull,
@@ -50,7 +50,7 @@ xgBoostModelFull <- xgb.train(data = xgbTrainDataFull,
 
 # -------- PREDICT ON TESTSET -------- #
 
-xgbTestFullData <- xgb.DMatrix(data = as.matrix(testDT_source[,.SD,.SDcols=!c(PARAM_IDENTIFIER)]))
+xgbTestFullData <- xgb.DMatrix(data = data.matrix(testDT_source[,.SD,.SDcols=!c(PARAM_IDENTIFIER)]))
 
 prediction <- predict(object = xgBoostModelFull, 
                       xgbTestFullData)
