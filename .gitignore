@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Rproj
+catboost_info/
+data_input/
+data_output/
+logs/
+Kaggle_Tab_sep2021.Rproj
