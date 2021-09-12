@@ -1,8 +1,7 @@
-https://www.kaggle.com/wijnand/competitions  
-  
 # Kaggle: Tabular Playground Series - Sep 2021  
 https://www.kaggle.com/c/tabular-playground-series-sep-2021  
 
+## Log & Submissions
 * Submission #1: LightGBM (0.80406)
 * Submission #2: CatBoost (0.80515) / early_stop 19.000+ iterations
 * Submission #2: XGBoost (0.79985) / early_stop 96 iterations  
@@ -18,3 +17,13 @@ Fixed:
 * Submission #4: LightGBM (0.81431) / early_stop 284 iterations
 * Submission #5: XGBoost (0.81243) / early_stop 69 iterations
 * Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations
+  
+## Models
+### LightGBM
+* Parameters: https://lightgbm.readthedocs.io/en/latest/Parameters.html
+
+### CatBoost
+* Parameters: https://catboost.ai/docs/concepts/r-reference_catboost-train.html
+
+### XGBoost
+* Parameters: https://xgboost.readthedocs.io/en/latest/parameter.html
