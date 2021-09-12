@@ -56,9 +56,14 @@ gbmModel <- lgb.train(data = trainGbmDataset,
                       valids = list(test = testGbmDataset),
                       nrounds = 50000,
                       early_stopping_rounds = 100,
+                      categorical_feature = indexFactorCols,
                       verbose = 1)
 
 gc()
+
+print(paste0("AUC score (train): ",gbmModel$best_score))
+print(paste0("AUC score (valids): ",gbmModel$eval_valid()[[1]]$value))
+print(paste0("Best iteration: ",gbmModel$best_iter))
 
 # -------- TRAIN ON FULL DATASET -------- #
 
@@ -70,10 +75,11 @@ trainFullGbmDataset <- lgb.Dataset(data = data.matrix(trainDT_source[,.SD,.SDcol
                                    categorical_feature = indexFactorCols
                                    )
 
-gbmModelFull <- lgb.train(data = trainGbmDataset,
+gbmModelFull <- lgb.train(data = trainFullGbmDataset,
                           obj = "binary",
                           params = list(metric = "auc"),
-                          nrounds = gbmModel$best_iter,
+                          nrounds = numberOfRounds,
+                          categorical_feature = indexFactorCols,
                           verbose = 1)
 
 
