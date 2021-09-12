@@ -16,7 +16,7 @@ Fixed:
   
 * Submission #4: LightGBM (0.81431) / early_stop 284 iterations
 * Submission #5: XGBoost (0.81243) / early_stop 69 iterations
-* Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations
+* Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations  
 Fix: train LightGBM on full dataset  
 * Submission #7: LightGBM (0.81468)
 * Submission #8: LightGBM with CV (0.81488)
