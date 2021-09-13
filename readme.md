@@ -17,19 +17,25 @@ Fixed:
 * Submission #4: LightGBM (0.81431) / early_stop 284 iterations
 * Submission #5: XGBoost (0.81243) / early_stop 69 iterations
 * Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations  
+  
 Fix: train LightGBM on full dataset  
+  
 * Submission #7: LightGBM (0.81468)
 * Submission #8: LightGBM with CV (0.81488)
 ## Models
 ### LightGBM
 * Parameters: https://lightgbm.readthedocs.io/en/latest/Parameters.html
-
+* Cross Validation: built-in with lgb.cv()
+  
 ### CatBoost
 * Parameters: https://catboost.ai/docs/concepts/r-reference_catboost-train.html
-
+* Cross validation: not yet - catboost.cv? test!
+  
 ### XGBoost
 * Parameters: https://xgboost.readthedocs.io/en/latest/parameter.html
-
+* Cross Validation: built-in with xgb.cv()  
+  
 ## Links  
+Nice script with gridsearch:  
 https://github.com/mayer79/diamonds/blob/b93a4124f2129fdf6ad15b0a690e295dc8fc26e5/r/diamonds.R  
-
+  
