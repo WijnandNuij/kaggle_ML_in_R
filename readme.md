@@ -29,3 +29,7 @@ Fix: train LightGBM on full dataset
 
 ### XGBoost
 * Parameters: https://xgboost.readthedocs.io/en/latest/parameter.html
+
+## Links  
+https://github.com/mayer79/diamonds/blob/b93a4124f2129fdf6ad15b0a690e295dc8fc26e5/r/diamonds.R  
+
