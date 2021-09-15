@@ -3,8 +3,8 @@ source('model_interface.R')
 
 library(data.table)
 
-#loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
-loadProperties(propertiesPath = "./prop_Titanic.properties")
+loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
+#loadProperties(propertiesPath = "./prop_Titanic.properties")
 
 initializeLogger(PARAM_EXPERIMENT_NAME = PARAM_EXPERIMENT_NAME, PARAM_MODEL_NAME = PARAM_MODEL_NAME)
 
