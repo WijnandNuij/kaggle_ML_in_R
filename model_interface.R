@@ -1,0 +1,31 @@
+# generic interface to model_xxx functions
+# the goal is to implement 1:n models
+
+source("model_interface_LightGBM.R")
+source("model_interface_CatBoost.R")
+source("model_interface_XGBoost.R")
+
+prepData <- function(modelName, aDT, aLabel, indicesCatCol)
+{
+  UseMethod("prepData")
+}
+
+trainWithCV <- function(modelName, trainData, indicesCatCol, numFolds)
+{
+  UseMethod("trainWithCV")
+}
+
+trainFullData <- function(modelName, trainData, indicesCatCol, numIter)
+{
+  UseMethod("trainFullData")
+}
+
+getBestIteration <- function(modelName, aModel)
+{
+  UseMethod("getBestIteration")
+}
+
+predictWithModel <- function(modelName, aModel, predictionDT)
+{
+  UseMethod("predictWithModel")
+}

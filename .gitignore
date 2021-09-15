@@ -6,5 +6,6 @@
 catboost_info/
 data_input/
 data_output/
+archive/
 logs/
 Kaggle_Tab_sep2021.Rproj
