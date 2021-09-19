@@ -3,6 +3,8 @@ source('model_interface.R')
 
 library(data.table)
 
+startTime <- Sys.time()
+
 #loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
 loadProperties(propertiesPath = "./prop_Titanic.properties")
 
@@ -68,4 +70,7 @@ fwrite(x = pred,
        row.names = F)
 
 gc()
+print(Sys.time() - startTime)
+print("the end")
 sink()
+
