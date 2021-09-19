@@ -4,7 +4,7 @@ prepData.H2O_rf <- function(modelName, aDT, aLabel, indicesCatCol)
 {
   h2o.init(name = "H2o_local_Wijnand",
            startH2O = T,
-           max_mem_size = "4G")
+           min_mem_size = "3G")
   print("trying to start h2o: http://127.0.0.1:54321/")
   
   Sys.sleep(time = 5)
@@ -23,13 +23,15 @@ trainWithCV.H2O_rf <- function(modelName, trainData, indicesCatCol, numFolds)
   h2o.randomForest(y = PARAM_LABEL,
                    training_frame = trainData,
                    nfolds = numFolds,
-                   keep_cross_validation_models = T,
-                   stopping_rounds = 100,
+                   ntrees = 5000,
+                   keep_cross_validation_models = F,
+                   stopping_rounds = 25,
                    stopping_metric = "AUC",
-                   stopping_tolerance = 0.0001,
-                   score_each_iteration = T,
-                   #score_tree_interval = 10,
-                   model_id = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"))
+                   stopping_tolerance = 0.001,
+                   score_each_iteration = F,
+                   score_tree_interval = 10,
+                   model_id = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M")),
+                   verbose = T
                    ) 
 }
 
@@ -45,8 +47,8 @@ trainFullData.H2O_rf <- function(modelName, trainData, indicesCatCol, numIter)
 
 getBestIteration.H2O_rf <- function(modelName, aModel)
 {
-  print(paste0("best iteration: ", h2o.get_ntrees_actual(trainedModel)))
-  h2o.get_ntrees_actual(trainedModel)
+  print(paste0("best iteration: ", h2o.get_ntrees_actual(aModel)))
+  h2o.get_ntrees_actual(aModel)
 }
 
 predictWithModel.H2O_rf <- function(modelName, aModel, predictionDT)

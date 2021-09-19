@@ -29,11 +29,15 @@ Fix: train LightGBM on full dataset
   
 ### CatBoost
 * Parameters: https://catboost.ai/docs/concepts/r-reference_catboost-train.html
-* Cross validation: not yet - catboost.cv? test!
+* Cross Validation: built-in with catboost.cv()
   
 ### XGBoost
 * Parameters: https://xgboost.readthedocs.io/en/latest/parameter.html
 * Cross Validation: built-in with xgb.cv()  
+  
+### H2O_rf
+* Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/drf.html
+* Cross Validation: built-in with parameter nfolds  
   
 ## Links  
 Nice script with gridsearch:  

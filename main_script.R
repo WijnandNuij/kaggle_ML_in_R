@@ -3,8 +3,8 @@ source('model_interface.R')
 
 library(data.table)
 
-loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
-#loadProperties(propertiesPath = "./prop_Titanic.properties")
+#loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
+loadProperties(propertiesPath = "./prop_Titanic.properties")
 
 initializeLogger(PARAM_EXPERIMENT_NAME = PARAM_EXPERIMENT_NAME, PARAM_MODEL_NAME = PARAM_MODEL_NAME)
 
@@ -39,7 +39,7 @@ preppedData <- prepData(modelName = PARAM_MODEL_NAME,
 trainedModel <- trainWithCV(modelName = PARAM_MODEL_NAME,
                       trainData = preppedData,
                       indicesCatCol = indexFactorCols,
-                      numFolds = 5)
+                      numFolds = 2)
 
 numberOfRounds <- getBestIteration(modelName = PARAM_MODEL_NAME, 
                                    aModel = trainedModel)
