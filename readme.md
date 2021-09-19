@@ -21,7 +21,12 @@ Fixed:
 Fix: train LightGBM on full dataset  
   
 * Submission #7: LightGBM (0.81468)
-* Submission #8: LightGBM with CV (0.81488)
+* Submission #8: LightGBM with CV (0.81488)  
+
+[#11](/../../issues/11) - cross validation / fit
+[#12](/../../issues/12) - add Sys.time() to log to measure runtime
+[#14](/../../issues/14) - create a (generic) model class with methods  
+  
 ## Models
 ### LightGBM
 * Parameters: https://lightgbm.readthedocs.io/en/latest/Parameters.html
