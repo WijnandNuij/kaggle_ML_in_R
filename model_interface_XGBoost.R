@@ -2,7 +2,7 @@ library(xgboost)
 
 prepData.XGBoost <- function(modelName, aDT, aLabel, indicesCatCol)
 {
-  print("preparding data with xgb.DMatrix")
+  print("preparing data with xgb.DMatrix")
   xgb.DMatrix(data = data.matrix(aDT),
               label = aLabel
               )
@@ -37,10 +37,10 @@ getBestIteration.XGBoost <- function(modelName, aModel)
   aModel$best_iteration
 }
 
-predictWithModel.XGBoost <- function(modelName, aModel, predictionDT)
+predictWithModel.XGBoost <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   print("predicting with predict")
-  predict(object = aModel, 
+  predict(object = aModel,
           xgb.DMatrix(data.matrix(predictionDT))
           )
   

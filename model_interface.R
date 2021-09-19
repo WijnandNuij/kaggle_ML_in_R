@@ -26,7 +26,7 @@ getBestIteration <- function(modelName, aModel)
   UseMethod("getBestIteration")
 }
 
-predictWithModel <- function(modelName, aModel, predictionDT)
+predictWithModel <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   UseMethod("predictWithModel")
 }

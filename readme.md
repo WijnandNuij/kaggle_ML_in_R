@@ -26,6 +26,7 @@ Fix: train LightGBM on full dataset
 [#11](/../../issues/11) - cross validation / fit  
 [#12](/../../issues/12) - add Sys.time() to log to measure runtime  
 [#14](/../../issues/14) - create a (generic) model class with methods  
+[#15](/../../issues/15) - run multiple models in one run  
   
 ## Models
 ### LightGBM

@@ -2,7 +2,7 @@ library(lightgbm)
 
 prepData.LightGBM <- function(modelName, aDT, aLabel, indicesCatCol)
 {
-  print("preparding data with lgb.Dataset")
+  print("preparing data with lgb.Dataset")
   lgb.Dataset(data = data.matrix(aDT),
               label = aLabel,
               categorical_feature = indicesCatCol
@@ -42,7 +42,7 @@ getBestIteration.LightGBM <- function(modelName, aModel)
   aModel$best_iter
 }
 
-predictWithModel.LightGBM <- function(modelName, aModel, predictionDT)
+predictWithModel.LightGBM <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   print("predicting with predict")
   predict(object = aModel, 

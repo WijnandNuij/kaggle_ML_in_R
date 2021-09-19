@@ -9,9 +9,9 @@ prepData.H2O_rf <- function(modelName, aDT, aLabel, indicesCatCol)
   
   Sys.sleep(time = 5)
   print("back from sleep")
-  
 
   print("import data in h2o")
+  
   as.h2o(x = aDT[ , (PARAM_LABEL) := as.factor(aLabel)],
          use_datatable = T,
          destination_frame = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME))
@@ -51,16 +51,16 @@ getBestIteration.H2O_rf <- function(modelName, aModel)
   h2o.get_ntrees_actual(aModel)
 }
 
-predictWithModel.H2O_rf <- function(modelName, aModel, predictionDT)
+predictWithModel.H2O_rf <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   print("predicting with h2o.predict")
-  
+    
   predictionDataH2o <- as.h2o(x = predictionDT,
-                              use_datatable = T,
-                              destination_frame = paste0("PredictionData_",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME))
-  
+                                use_datatable = T,
+                                destination_frame = paste0("PredictionData_",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME))
+    
   predictionFrame <- h2o.predict(object = aModel,
-                                 newdata = predictionDataH2o)
+                                   newdata = predictionDataH2o)
   predictionDT <- as.data.table(predictionFrame)
   predictionDT[,3]
 }

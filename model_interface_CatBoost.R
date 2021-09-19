@@ -2,7 +2,7 @@ library(catboost)
 
 prepData.CatBoost <- function(modelName, aDT, aLabel, indicesCatCol)
 {
-  print("preparding data with catboost.load_pool")
+  print("preparing data with catboost.load_pool")
   catboost.load_pool(data = data.matrix(aDT),
                      label = aLabel,
                      cat_features = indicesCatCol-1
@@ -42,10 +42,15 @@ getBestIteration.CatBoost <- function(modelName, aModel)
   aModel$tree_count
 }
 
-predictWithModel.CatBoost <- function(modelName, aModel, predictionDT)
+predictWithModel.CatBoost <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   print("predicting with catboost.predict")
+  
+  preppedTestData <- catboost.load_pool(data = data.matrix(predictionDT),
+                                        cat_features = indicesCatCol-1
+                                        )
+  
   catboost.predict(model = aModel,
-                   pool = predictionDT,
+                   pool = preppedTestData,
                    prediction_type = "Probability")
 }

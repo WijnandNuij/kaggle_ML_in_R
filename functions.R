@@ -4,13 +4,17 @@ loadProperties <- function(propertiesPath)
   library(data.table)
   propDT <- fread(file = propertiesPath, sep = "=", header = F)
   propNamedList <- setNames(as.list(propDT$V2), propDT$V1)
+  
+  propNamedList$PARAM_MODEL_NAME_LIST <- as.list(strsplit(x = propNamedList$PARAM_MODEL_NAME_LIST, split = ",")[[1]])
+  propNamedList$PARAM_PERCENTAGE_TRAIN <- as.numeric(propNamedList$PARAM_PERCENTAGE_TRAIN)
+  
   print(propNamedList)
   list2env(x = propNamedList, envir = .GlobalEnv)
 }
 
-initializeLogger <- function(PARAM_EXPERIMENT_NAME, PARAM_MODEL_NAME)
+initializeLogger <- function(PARAM_EXPERIMENT_NAME)
 {
-  sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
+  sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
        append = F, 
        type = "output",
        split = T)
