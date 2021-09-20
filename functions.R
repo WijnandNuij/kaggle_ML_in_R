@@ -14,11 +14,13 @@ loadProperties <- function(propertiesPath)
 
 initializeLogger <- function(PARAM_EXPERIMENT_NAME)
 {
-  sink(file = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
+  logFile <- file(description = paste0("./logs/",PARAM_EXPERIMENT_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M"),".log"),
+                  open = "wt")
+  sink(logFile,
        append = F, 
        type = "output",
        split = T)
-  sink(stdout(), 
+  sink(logFile, 
        type = "message",
        #split = T
        )
