@@ -13,14 +13,20 @@ trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
   print("training with xgb.cv")
   
   obj <- ifelse(PARAM_PREDICT_PROBABILITY,"binary:logistic","binary:hinge")
+  obj <- ifelse(PARAM_LABEL_MULTICLASS,"multi:softmax",obj)
+  
+  numClasses <- nrow(trainDT_source[,.N,by = PARAM_LABEL])
+  numClasses <- ifelse(PARAM_LABEL_MULTICLASS,numClasses,numClasses-1)
   
   xgb.cv(data = trainData,
          nfold = numFolds,
          stratified = T,
          params = list(objective = obj,
-                       eval_metric = "auc"),
-         nrounds = 10000,
-         early_stopping_rounds = 100
+                       eval_metric = "auc",
+                       num_class = numClasses
+                       ),
+         nrounds = 10000, #10
+         early_stopping_rounds = 100 #1
          )
 }
 
@@ -29,10 +35,15 @@ trainFullData.XGBoost <- function(modelName, trainData, indicesCatCol, numIter)
   print("training with xgb.train")
   
   obj <- ifelse(PARAM_PREDICT_PROBABILITY,"binary:logistic","binary:hinge")
+  obj <- ifelse(PARAM_LABEL_MULTICLASS,"multi:softmax",obj)
+  
+  numClasses <- nrow(trainDT_source[,.N,by = PARAM_LABEL])
+  numClasses <- ifelse(PARAM_LABEL_MULTICLASS,numClasses,numClasses-1)
   
   xgb.train(data = trainData,
             param = list(objective = obj,
-                         eval_metric = "auc"),
+                         eval_metric = "auc",
+                         num_class = numClasses),
             nrounds = numIter
             )
 }
