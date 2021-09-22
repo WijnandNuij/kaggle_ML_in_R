@@ -20,19 +20,19 @@ prepData.H2O_rf <- function(modelName, aDT, aLabel, indicesCatCol)
 trainWithCV.H2O_rf <- function(modelName, trainData, indicesCatCol, numFolds)
 {
   print("training with h2o.randomForest")
-  h2o.randomForest(y = PARAM_LABEL,
-                   training_frame = trainData,
-                   nfolds = numFolds,
-                   ntrees = 5000,
-                   keep_cross_validation_models = F,
-                   stopping_rounds = 25,
-                   stopping_metric = "AUC",
-                   stopping_tolerance = 0.001,
-                   score_each_iteration = F,
-                   score_tree_interval = 10,
-                   model_id = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M")),
-                   verbose = T
-                   ) 
+  aModel <- h2o.randomForest(y = PARAM_LABEL,
+                             training_frame = trainData,
+                             nfolds = numFolds,
+                             ntrees = 10000,
+                             keep_cross_validation_models = F,
+                             stopping_rounds = 100,
+                             stopping_metric = "AUC",
+                             stopping_tolerance = 0.0001,
+                             score_each_iteration = F,
+                             score_tree_interval = 10,
+                             model_id = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M")),
+                             verbose = T
+                             ) 
 }
 
 trainFullData.H2O_rf <- function(modelName, trainData, indicesCatCol, numIter)
@@ -62,5 +62,12 @@ predictWithModel.H2O_rf <- function(modelName, aModel, predictionDT, indicesCatC
   predictionFrame <- h2o.predict(object = aModel,
                                    newdata = predictionDataH2o)
   predictionDT <- as.data.table(predictionFrame)
-  predictionDT[,3]
+  
+  ifelse(PARAM_PREDICT_PROBABILITY,predictionDT[,3],predictionDT[,1])
+}
+
+printCrossValResults.H2O_rf <- function(modelName, aModel)
+{
+  print("### H2O_rf Cross validation results ###")
+  print(aModel@model$cross_validation_metrics_summary)
 }

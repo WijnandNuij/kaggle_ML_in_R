@@ -31,6 +31,7 @@ Fix: train LightGBM on full dataset
 ## Models
 ### LightGBM
 * Parameters: https://lightgbm.readthedocs.io/en/latest/Parameters.html
+* R documentation: https://lightgbm.readthedocs.io/en/latest/R/reference/
 * Cross Validation: built-in with lgb.cv()
   
 ### CatBoost

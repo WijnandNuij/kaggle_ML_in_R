@@ -5,8 +5,9 @@ library(data.table)
 
 startTimeScript <- Sys.time()
 
-#loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
 loadProperties(propertiesPath = "./prop_Titanic.properties")
+#loadProperties(propertiesPath = "./prop_MNIST.properties")
+#loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
 
 initializeLogger(PARAM_EXPERIMENT_NAME = PARAM_EXPERIMENT_NAME)
 
@@ -15,12 +16,18 @@ trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose =
 testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F)
 
 # Feature engineering: add feature numNA
-addNumNAPerRow(aDT = trainDT_source)
-addNumNAPerRow(aDT = testDT_source)
+#addNumNAPerRow(aDT = trainDT_source)
+#addNumNAPerRow(aDT = testDT_source)
 
 # Feature engineering: fill NA with mean (per column)
-fillNAwithMean(aDT = trainDT_source)
-fillNAwithMean(aDT = testDT_source)
+#fillNAwithMean(aDT = trainDT_source)
+#fillNAwithMean(aDT = testDT_source)
+
+if(PARAM_IDENTIFIER %in% colnames(trainDT_source) == FALSE)
+{
+  trainDT_source[, (PARAM_IDENTIFIER) := 1:nrow(trainDT_source)]
+  testDT_source[, (PARAM_IDENTIFIER) := 1:nrow(testDT_source)]
+} 
 
 print(str(trainDT_source))
 
@@ -48,6 +55,9 @@ for(i in seq_len(length(PARAM_MODEL_NAME_LIST)))
                               indicesCatCol = indexFactorCols,
                               numFolds = 2)
   
+  printCrossValResults(modelName = PARAM_MODEL_NAME,
+                       aModel = trainedModel)
+  
   numberOfRounds <- getBestIteration(modelName = PARAM_MODEL_NAME, 
                                      aModel = trainedModel)
   
@@ -74,12 +84,11 @@ for(i in seq_len(length(PARAM_MODEL_NAME_LIST)))
          quote = F,
          row.names = F)
   
-  print(paste0("the end of model", PARAM_MODEL_NAME[1]))
+  print(paste0("the end of model ", PARAM_MODEL_NAME[1]))
   print(Sys.time() - startTimeModel)
   gc()
 }
 
-print("the end")
+print("the end of the script")
 print(Sys.time() - startTimeScript)
-sink()
 sink()

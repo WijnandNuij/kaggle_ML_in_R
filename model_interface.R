@@ -5,6 +5,7 @@ source("model_interface_LightGBM.R")
 source("model_interface_CatBoost.R")
 source("model_interface_XGBoost.R")
 source("model_interface_H2O_rf.R")
+source("model_interface_H2O_gbm.R")
 
 prepData <- function(modelName, aDT, aLabel, indicesCatCol)
 {
@@ -29,4 +30,9 @@ getBestIteration <- function(modelName, aModel)
 predictWithModel <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   UseMethod("predictWithModel")
+}
+
+printCrossValResults <- function(modelName, aModel)
+{
+  UseMethod("printCrossValResults")
 }

@@ -7,6 +7,8 @@ loadProperties <- function(propertiesPath)
   
   propNamedList$PARAM_MODEL_NAME_LIST <- as.list(strsplit(x = propNamedList$PARAM_MODEL_NAME_LIST, split = ",")[[1]])
   propNamedList$PARAM_PERCENTAGE_TRAIN <- as.numeric(propNamedList$PARAM_PERCENTAGE_TRAIN)
+  propNamedList$PARAM_PREDICT_PROBABILITY <- as.logical(propNamedList$PARAM_PREDICT_PROBABILITY)
+  propNamedList$PARAM_LABEL_MULTICLASS <- as.logical(propNamedList$PARAM_LABEL_MULTICLASS)
   
   print(propNamedList)
   list2env(x = propNamedList, envir = .GlobalEnv)

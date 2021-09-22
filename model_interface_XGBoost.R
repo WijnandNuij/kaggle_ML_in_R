@@ -16,7 +16,7 @@ trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
          stratified = T,
          params = list(objective = "binary:logistic",
                        eval_metric = "auc"),
-         nrounds = 50000,
+         nrounds = 10000,
          early_stopping_rounds = 100
          )
 }
@@ -40,8 +40,25 @@ getBestIteration.XGBoost <- function(modelName, aModel)
 predictWithModel.XGBoost <- function(modelName, aModel, predictionDT, indicesCatCol)
 {
   print("predicting with predict")
-  predict(object = aModel,
-          xgb.DMatrix(data.matrix(predictionDT))
-          )
+  aPrediction <- predict(object = aModel,
+                         xgb.DMatrix(data.matrix(predictionDT))
+                         )
   
+  if(PARAM_PREDICT_PROBABILITY)
+  {
+    return(aPrediction)
+  }
+  else
+  {
+    aPrediction <- round(aPrediction, digits = 0)
+    return(aPrediction)
+  }
 }
+
+printCrossValResults.XGBoost <- function(modelName, aModel)
+{
+  print("### XGBoost Cross validation results ###")
+  print(aModel$evaluation_log[aModel$best_iteration])
+}
+
+
