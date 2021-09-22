@@ -12,7 +12,7 @@ prepData <- function(modelName, aDT, aLabel, indicesCatCol)
   UseMethod("prepData")
 }
 
-trainWithCV <- function(modelName, trainData, indicesCatCol, numFolds)
+trainWithCV <- function(modelName, trainData, indicesCatCol)
 {
   UseMethod("trainWithCV")
 }

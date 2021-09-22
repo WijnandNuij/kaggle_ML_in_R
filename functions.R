@@ -10,6 +10,7 @@ loadProperties <- function(propertiesPath)
   propNamedList$PARAM_LABEL_MULTICLASS <- as.logical(propNamedList$PARAM_LABEL_MULTICLASS)
   propNamedList$PARAM_MAX_ITERATIONS <- as.integer(propNamedList$PARAM_MAX_ITERATIONS)
   propNamedList$PARAM_EARLY_STOP <- as.integer(propNamedList$PARAM_EARLY_STOP)
+  propNamedList$PARAM_CV_NFOLD <- as.integer(propNamedList$PARAM_CV_NFOLD)
   
   print(propNamedList)
   list2env(x = propNamedList, envir = .GlobalEnv)

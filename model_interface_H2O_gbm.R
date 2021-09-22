@@ -17,12 +17,12 @@ prepData.H2O_gbm <- function(modelName, aDT, aLabel, indicesCatCol)
          destination_frame = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME))
 }
 
-trainWithCV.H2O_gbm <- function(modelName, trainData, indicesCatCol, numFolds)
+trainWithCV.H2O_gbm <- function(modelName, trainData, indicesCatCol)
 {
   print("training with h2o.gbm")
   aModel <- h2o.gbm(y = PARAM_LABEL,
                     training_frame = trainData,
-                    nfolds = numFolds,
+                    nfolds = PARAM_CV_NFOLD,
                     ntrees = PARAM_MAX_ITERATIONS, 
                     keep_cross_validation_models = F,
                     stopping_rounds = PARAM_EARLY_STOP,

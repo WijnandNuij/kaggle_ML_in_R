@@ -8,7 +8,7 @@ prepData.XGBoost <- function(modelName, aDT, aLabel, indicesCatCol)
               )
 }
 
-trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
+trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol)
 {
   print("training with xgb.cv")
   
@@ -19,7 +19,7 @@ trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
   numClasses <- ifelse(PARAM_LABEL_MULTICLASS,numClasses,numClasses-1)
   
   xgb.cv(data = trainData,
-         nfold = numFolds,
+         nfold = PARAM_CV_NFOLD,
          stratified = T,
          params = list(objective = obj,
                        eval_metric = "auc",

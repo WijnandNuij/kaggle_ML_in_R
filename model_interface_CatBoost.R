@@ -12,7 +12,7 @@ prepData.CatBoost <- function(modelName, aDT, aLabel, indicesCatCol)
                      )
 }
 
-trainWithCV.CatBoost <- function(modelName, trainData, indicesCatCol, numFolds)
+trainWithCV.CatBoost <- function(modelName, trainData, indicesCatCol)
 {
   print("training with catboost.cv")
   
@@ -30,7 +30,7 @@ trainWithCV.CatBoost <- function(modelName, trainData, indicesCatCol, numFolds)
   }
 
   catboost.cv(pool = trainData,
-              fold_count = numFolds,
+              fold_count = PARAM_CV_NFOLD,
               stratified = T,
               params = list(iterations = PARAM_MAX_ITERATIONS,
                             early_stopping_rounds = PARAM_EARLY_STOP,

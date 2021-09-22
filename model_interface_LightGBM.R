@@ -9,7 +9,7 @@ prepData.LightGBM <- function(modelName, aDT, aLabel, indicesCatCol)
               )
 }
 
-trainWithCV.LightGBM <- function(modelName, trainData, indicesCatCol, numFolds)
+trainWithCV.LightGBM <- function(modelName, trainData, indicesCatCol)
 {
   numClasses <- nrow(trainDT_source[,.N,PARAM_LABEL])
   theObjective <- ifelse(numClasses > 2, "multiclass", "binary")
@@ -21,7 +21,7 @@ trainWithCV.LightGBM <- function(modelName, trainData, indicesCatCol, numFolds)
          obj = theObjective,
          num_class = ifelse(numClasses > 2, numClasses, 1),
          params = list(metric = theMetric),
-         nfold = numFolds,
+         nfold = PARAM_CV_NFOLD,
          stratified = T,
          nrounds = PARAM_MAX_ITERATIONS,
          early_stopping_rounds = PARAM_EARLY_STOP,

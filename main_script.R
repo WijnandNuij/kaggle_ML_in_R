@@ -52,8 +52,8 @@ for(i in seq_len(length(PARAM_MODEL_NAME_LIST)))
   
   trainedModel <- trainWithCV(modelName = PARAM_MODEL_NAME,
                               trainData = preppedTrainData,
-                              indicesCatCol = indexFactorCols,
-                              numFolds = 2)
+                              indicesCatCol = indexFactorCols
+                              )
   
   printCrossValResults(modelName = PARAM_MODEL_NAME,
                        aModel = trainedModel)
