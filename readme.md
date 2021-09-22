@@ -27,6 +27,7 @@ Fix: train LightGBM on full dataset
 [#12](/../../issues/12) - add Sys.time() to log to measure runtime  
 [#14](/../../issues/14) - create a (generic) model class with methods  
 [#15](/../../issues/15) - run multiple models in one run  
+[#16](/../../issues/16) - add parameter to predict class or probability of class  
   
 ## Models
 ### LightGBM
@@ -44,6 +45,10 @@ Fix: train LightGBM on full dataset
   
 ### H2O_rf
 * Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/drf.html
+* Cross Validation: built-in with parameter nfolds  
+  
+### H2O_gbm
+* Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/gbm.html
 * Cross Validation: built-in with parameter nfolds  
   
 ## Links  
