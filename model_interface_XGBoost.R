@@ -11,10 +11,13 @@ prepData.XGBoost <- function(modelName, aDT, aLabel, indicesCatCol)
 trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
 {
   print("training with xgb.cv")
+  
+  obj <- ifelse(PARAM_PREDICT_PROBABILITY,"binary:logistic","binary:hinge")
+  
   xgb.cv(data = trainData,
          nfold = numFolds,
          stratified = T,
-         params = list(objective = "binary:logistic",
+         params = list(objective = obj,
                        eval_metric = "auc"),
          nrounds = 10000,
          early_stopping_rounds = 100
@@ -24,8 +27,11 @@ trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
 trainFullData.XGBoost <- function(modelName, trainData, indicesCatCol, numIter)
 {
   print("training with xgb.train")
+  
+  obj <- ifelse(PARAM_PREDICT_PROBABILITY,"binary:logistic","binary:hinge")
+  
   xgb.train(data = trainData,
-            param = list(objective = "binary:logistic",
+            param = list(objective = obj,
                          eval_metric = "auc"),
             nrounds = numIter
             )
@@ -43,16 +49,6 @@ predictWithModel.XGBoost <- function(modelName, aModel, predictionDT, indicesCat
   aPrediction <- predict(object = aModel,
                          xgb.DMatrix(data.matrix(predictionDT))
                          )
-  
-  if(PARAM_PREDICT_PROBABILITY)
-  {
-    return(aPrediction)
-  }
-  else
-  {
-    aPrediction <- round(aPrediction, digits = 0)
-    return(aPrediction)
-  }
 }
 
 printCrossValResults.XGBoost <- function(modelName, aModel)
