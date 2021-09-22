@@ -25,8 +25,8 @@ trainWithCV.XGBoost <- function(modelName, trainData, indicesCatCol, numFolds)
                        eval_metric = "auc",
                        num_class = numClasses
                        ),
-         nrounds = 10000, #10
-         early_stopping_rounds = 100 #1
+         nrounds = PARAM_MAX_ITERATIONS,
+         early_stopping_rounds = PARAM_EARLY_STOP
          )
 }
 

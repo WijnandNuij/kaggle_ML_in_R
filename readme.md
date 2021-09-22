@@ -28,6 +28,7 @@ Fix: train LightGBM on full dataset
 [#14](/../../issues/14) - create a (generic) model class with methods  
 [#15](/../../issues/15) - run multiple models in one run  
 [#16](/../../issues/16) - add parameter to predict class or probability of class  
+[#17](/../../issues/17) - print function for each model with results of cross validation model
   
 ## Models
 ### LightGBM

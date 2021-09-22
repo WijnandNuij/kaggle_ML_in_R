@@ -23,8 +23,8 @@ trainWithCV.LightGBM <- function(modelName, trainData, indicesCatCol, numFolds)
          params = list(metric = theMetric),
          nfold = numFolds,
          stratified = T,
-         nrounds = 10000,
-         early_stopping_rounds = 100,
+         nrounds = PARAM_MAX_ITERATIONS,
+         early_stopping_rounds = PARAM_EARLY_STOP,
          categorical_feature = indicesCatCol,
          record = T,
          verbose = 1)

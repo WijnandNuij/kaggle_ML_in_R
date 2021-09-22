@@ -7,7 +7,7 @@ prepData.H2O_gbm <- function(modelName, aDT, aLabel, indicesCatCol)
            min_mem_size = "3G")
   print("trying to start h2o: http://127.0.0.1:54321/")
   
-  Sys.sleep(time = 5)
+  Sys.sleep(time = 2)
   print("back from sleep")
 
   print("import data in h2o")
@@ -23,9 +23,9 @@ trainWithCV.H2O_gbm <- function(modelName, trainData, indicesCatCol, numFolds)
   aModel <- h2o.gbm(y = PARAM_LABEL,
                     training_frame = trainData,
                     nfolds = numFolds,
-                    ntrees = 10000,
+                    ntrees = PARAM_MAX_ITERATIONS, 
                     keep_cross_validation_models = F,
-                    stopping_rounds = 100,
+                    stopping_rounds = PARAM_EARLY_STOP,
                     stopping_metric = "AUC",
                     stopping_tolerance = 0.0001,
                     score_each_iteration = F,

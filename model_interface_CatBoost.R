@@ -32,8 +32,8 @@ trainWithCV.CatBoost <- function(modelName, trainData, indicesCatCol, numFolds)
   catboost.cv(pool = trainData,
               fold_count = numFolds,
               stratified = T,
-              params = list(iterations = 10000, #5000
-                            early_stopping_rounds = 100, #100
+              params = list(iterations = PARAM_MAX_ITERATIONS,
+                            early_stopping_rounds = PARAM_EARLY_STOP,
                             use_best_model = T,
                             random_seed = as.numeric(PARAM_SEED),
                             loss_function = lossFunc,
