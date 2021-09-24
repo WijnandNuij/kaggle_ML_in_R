@@ -51,8 +51,17 @@ Fix: train LightGBM on full dataset
 ### H2O_gbm
 * Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/gbm.html
 * Cross Validation: built-in with parameter nfolds  
-  
-## Links  
-Nice script with gridsearch:  
-https://github.com/mayer79/diamonds/blob/b93a4124f2129fdf6ad15b0a690e295dc8fc26e5/r/diamonds.R  
+    
+## Run on Google Cloud VM - steps (from scrath)
+* Create VM (OS: Ubuntu)
+* Create Firewall rule in GCP (port 8787)
+* Apply firewall rule to VM
+* Install R with apt-get r-base r-base-dev
+* Install gdebi with apt-get gdebi-core
+* Install Rstudio with wget https://download2.rstudio.org/server/bionic/amd64/rstudio-server-1.4.1717-amd64.deb + sudo gdebi rstudio....  
+* Set root password with sudo passwd
+* Create user with sudo adduser
+* Create personal token on Github.com --> Settings --> Developer Settings --> Personal access tokens
+* Git clone https://github.com/WijnandNuij/Kaggle_Tab_sep2021
+* Login Rstudio server on http://[external_IP]:8787  
   
