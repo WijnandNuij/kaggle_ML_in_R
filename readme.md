@@ -74,6 +74,7 @@ Fix: train LightGBM on full dataset
 * install R packages: R --> install.packages("data.table") etc.
 * install java (for H2O): sudo apt-get install default-jre
 * start h2o (outside R) with: java -Xmx24G -jar /home/wijnand/R/x86_64-pc-linux-gnu-library/3.6/h2o/java/h2o.jar &
-* submit to kaggle command: kaggle competitions submit digit-recognizer -f [submission_file].csv -m "submission explain"  
+* submit to kaggle command: kaggle competitions submit digit-recognizer -f [submission_file].csv -m "submission explain"
+* change timezone: sudo timedatectl set-timezone Europe/Amsterdam  
   
   
