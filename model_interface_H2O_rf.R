@@ -2,9 +2,7 @@ library(h2o)
 
 prepData.H2O_rf <- function(modelName, aDT, aLabel, indicesCatCol)
 {
-  h2o.init(name = "H2o_local_Wijnand",
-           startH2O = T,
-           min_mem_size = "3G")
+  h2o.init()
   print("trying to start h2o: http://127.0.0.1:54321/")
   
   Sys.sleep(time = 2)

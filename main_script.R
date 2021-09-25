@@ -5,9 +5,9 @@ library(data.table)
 
 startTimeScript <- Sys.time()
 
-loadProperties(propertiesPath = "./prop_Titanic.properties")
-#loadProperties(propertiesPath = "./prop_MNIST.properties")
-#loadProperties(propertiesPath = "./prop_TPS_sep2021.properties")
+loadProperties(propertiesPath = "./prop_titanic.properties")
+#loadProperties(propertiesPath = "./prop_digit-recognizer.properties")
+#loadProperties(propertiesPath = "./prop_tabular-playground-series-sep-2021.properties")
 
 initializeLogger(PARAM_EXPERIMENT_NAME = PARAM_EXPERIMENT_NAME)
 
