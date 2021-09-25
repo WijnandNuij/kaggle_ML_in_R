@@ -54,8 +54,8 @@ Fix: train LightGBM on full dataset
     
 ## Run on Google Cloud VM - steps (from scrath)
 * Create VM (OS: Ubuntu)
-* Create Firewall rule in GCP (port 8787)
-* Apply firewall rule to VM
+* Create Firewall rule in GCP (port 8787 for RStudio server; port 54321 / 54322 for H2O)
+* Apply firewall rules to VM
 * Install R with apt-get r-base r-base-dev
 * Install gdebi with apt-get gdebi-core
 * Install Rstudio with wget https://download2.rstudio.org/server/bionic/amd64/rstudio-server-1.4.1717-amd64.deb + sudo gdebi rstudio....  
@@ -64,4 +64,16 @@ Fix: train LightGBM on full dataset
 * Create personal token on Github.com --> Settings --> Developer Settings --> Personal access tokens
 * Git clone https://github.com/WijnandNuij/Kaggle_Tab_sep2021
 * Login Rstudio server on http://[external_IP]:8787  
+* sudo apt-get install python3-pip
+* non-root: pip install kaggle
+* Create Kaggle API token via https://www.kaggle.com/ --> Account
+* create file and add token to ./Kaggle/kaggle.json
+* add libraries to path with: export PATH="$HOME/.local/bin:$PATH"
+* kaggle competitions list
+* Dowload data with: kaggle competitions download [competition_name]
+* install R packages: R --> install.packages("data.table") etc.
+* install java (for H2O): sudo apt-get install default-jre
+* start h2o (outside R) with: java -Xmx24G -jar /home/wijnand/R/x86_64-pc-linux-gnu-library/3.6/h2o/java/h2o.jar &
+* submit to kaggle command: kaggle competitions submit digit-recognizer -f [submission_file].csv -m "submission explain"  
+  
   
