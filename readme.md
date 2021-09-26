@@ -17,7 +17,7 @@
 ## Kaggle submissions
 ### digit-recognizer
 model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
---- | --- | --- | --- | --- | --- | ---
+--- | --- | --- | --- | --- | --- | --- | ---
 CatBoost | 20210925_1724.csv | 15min | 500 | N | 2 | 0.99937 | 0.96639
 H2O_gbm | 20210924_1433.csv | 1.48h | 500 | N | 2| NaN | 0.97460
 LightGBM | 20210924_1123.csv | 11.9min | 412 | Y | 2 | 0.99987 | 0.97896
