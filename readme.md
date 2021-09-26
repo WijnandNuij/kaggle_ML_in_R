@@ -1,34 +1,36 @@
 # Kaggle: Tabular Playground Series - Sep 2021  
 https://www.kaggle.com/c/tabular-playground-series-sep-2021  
 
-## Log & Submissions
-* Submission #1: LightGBM (0.80406)
-* Submission #2: CatBoost (0.80515) / early_stop 19.000+ iterations
-* Submission #2: XGBoost (0.79985) / early_stop 96 iterations  
-  
-Fixed:  
+## Changelog
 [#2](/../../issues/2) - read parameters from .properties file  
 [#3](/../../issues/3) - add dataset to test on multiple datasets   
 [#5](/../../issues/5) - add feature engineering (no of NA values per row)  
 [#7](/../../issues/7) - fill NA values with mean  
 [#10](/../../issues/10) - categorical variables in parameter models  
 [#1](/../../issues/1) - add logging statements + output to log-file  
-  
-* Submission #4: LightGBM (0.81431) / early_stop 284 iterations
-* Submission #5: XGBoost (0.81243) / early_stop 69 iterations
-* Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations  
-  
-Fix: train LightGBM on full dataset  
-  
-* Submission #7: LightGBM (0.81468)
-* Submission #8: LightGBM with CV (0.81488)  
-
 [#11](/../../issues/11) - cross validation / fit  
 [#12](/../../issues/12) - add Sys.time() to log to measure runtime  
 [#14](/../../issues/14) - create a (generic) model class with methods  
 [#15](/../../issues/15) - run multiple models in one run  
 [#16](/../../issues/16) - add parameter to predict class or probability of class  
 [#17](/../../issues/17) - print function for each model with results of cross validation model
+
+## Kaggle submissions
+### digit-recognizer
+Model | file | runtime | iterations | early_stop | valid-auc | leaderboard
+--- | --- | --- | --- | --- | --- | ---
+CatBoost | Kaggle_MNIST_CatBoost_20210925_1724.csv | 15min | 500 | N | 0.999374756885573 | 0.96639
+  
+  
+### tabular-playground-series-sep-2021
+* Submission #1: LightGBM (0.80406)
+* Submission #2: CatBoost (0.80515) / early_stop 19.000+ iterations
+* Submission #2: XGBoost (0.79985) / early_stop 96 iterations
+* Submission #4: LightGBM (0.81431) / early_stop 284 iterations
+* Submission #5: XGBoost (0.81243) / early_stop 69 iterations
+* Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations  
+* Submission #7: LightGBM (0.81468)
+* Submission #8: LightGBM with CV (0.81488)  
   
 ## Models
 ### LightGBM
