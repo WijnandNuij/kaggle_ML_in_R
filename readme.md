@@ -1,6 +1,5 @@
-# Kaggle: Tabular Playground Series - Sep 2021  
-https://www.kaggle.com/c/tabular-playground-series-sep-2021  
-
+# Machine Learning framework  
+  
 ## Changelog
 [#2](/../../issues/2) - read parameters from .properties file  
 [#3](/../../issues/3) - add dataset to test on multiple datasets   
