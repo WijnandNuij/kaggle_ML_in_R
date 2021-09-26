@@ -25,14 +25,13 @@ XGBoost | 20210924_1111.csv | 1.48h | 461 | Y | 2 | 0.99940 | 0.97564
   
   
 ### tabular-playground-series-sep-2021
-* Submission #1: LightGBM (0.80406)
-* Submission #2: CatBoost (0.80515) / early_stop 19.000+ iterations
-* Submission #2: XGBoost (0.79985) / early_stop 96 iterations
-* Submission #4: LightGBM (0.81431) / early_stop 284 iterations
-* Submission #5: XGBoost (0.81243) / early_stop 69 iterations
-* Submission #6: CatBoost (0.81678) / early_stop 4.076 iterations  
-* Submission #7: LightGBM (0.81468)
-* Submission #8: LightGBM with CV (0.81488)  
+model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
+--- | --- | --- | --- | --- | --- | --- | ---
+CatBoost | 20210926_1036.csv | 28min | 3485 | Y | 2 | 0.81441 | 0.81688
+H2O_gbm | 20210926_1249.csv | 1.8h | 4100 | Y | 2 | 0.81278 | 0.81473
+LightGBM | 20210926_1037.csv | 2min | 147 | Y | 2 | 0.81219 | 0.81471
+XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.809213 | 0.97564
+  
   
 ## Models
 ### LightGBM
