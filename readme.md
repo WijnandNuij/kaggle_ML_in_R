@@ -17,9 +17,9 @@ https://www.kaggle.com/c/tabular-playground-series-sep-2021
 
 ## Kaggle submissions
 ### digit-recognizer
-Model | file | runtime | iterations | early_stop | valid-auc | leaderboard
+Model | filedate | runtime | iterations | early_stop | valid-auc | leaderboard
 --- | --- | --- | --- | --- | --- | ---
-CatBoost | Kaggle_MNIST_CatBoost_20210925_1724.csv | 15min | 500 | N | 0.999374756885573 | 0.96639
+CatBoost | 20210925_1724 | 15min | 500 | N | 0.999374756885573 | 0.96639
   
   
 ### tabular-playground-series-sep-2021
