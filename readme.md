@@ -30,7 +30,7 @@ model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
 CatBoost | 20210926_1036.csv | 28min | 3485 | Y | 2 | 0.81441 | 0.81688
 H2O_gbm | 20210926_1249.csv | 1.8h | 4100 | Y | 2 | 0.81278 | 0.81473
 LightGBM | 20210926_1037.csv | 2min | 147 | Y | 2 | 0.81219 | 0.81471
-XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.809213 | 0.97564
+XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.80921 | 0.81233
   
   
 ## Models
