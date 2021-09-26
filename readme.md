@@ -17,9 +17,12 @@ https://www.kaggle.com/c/tabular-playground-series-sep-2021
 
 ## Kaggle submissions
 ### digit-recognizer
-Model | filedate | runtime | iterations | early_stop | valid-auc | leaderboard
+model | filedate | runtime | iterations | early_stop | valid-auc | leaderboard
 --- | --- | --- | --- | --- | --- | ---
-CatBoost | 20210925_1724 | 15min | 500 | N | 0.999374756885573 | 0.96639
+CatBoost | 20210925_1724.csv | 15min | 500 | N | 0.999374756885573 | 0.96639
+H2O_gbm | 20210924_1433.csv | 1.48h | 500 | N | NaN | 0.97460
+LightGBM | 20210924_1123.csv | 11.9min | 412 | Y | 0.999873179362223 | 0.97896
+XGBoost | 20210924_1111.csv | 1.48h | 461 | Y | 0.999408 | 0.97564
   
   
 ### tabular-playground-series-sep-2021
