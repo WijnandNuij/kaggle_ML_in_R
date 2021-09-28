@@ -118,8 +118,6 @@ gridsearch.LightGBM <- function(modelName, trainData, indicesCatCol)
   
   for(i in 1:nrow(grid))
   {
-    print(i)
-
     print(paste0("gridsearch: training with lgb.cv model #", i))
     aModel <- lgb.cv(data = trainData,
                      obj = theObjective,

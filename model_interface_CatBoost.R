@@ -102,3 +102,50 @@ printCrossValResults.CatBoost <- function(modelName, aModel)
   print("### Catboost Cross validation results ###")
   print(paste0("AUC on validation set: ", auc))
 }
+
+# gridsearch.CatBoost(modelName = PARAM_MODEL_NAME, trainData = preppedTrainData, indicesCatCol = indexFactorCols)
+gridsearch.CatBoost <- function(modelName, trainData, indicesCatCol)
+{
+  lossFunc <- NULL
+  custLossFunc <- NULL
+  if(PARAM_LABEL_MULTICLASS)
+  {
+    lossFunc <- "MultiClass"
+    custLossFunc <- c('MultiClass','AUC')
+  }
+  else
+  {
+    lossFunc <- 'Logloss'
+    custLossFunc <- c('Logloss','AUC')
+  }
+  
+  
+  
+  grid <- expand.grid(iterations = NA_integer_,
+                      auc = NA_real_,
+                      depth = c(4,6,8,10)
+                      )
+  
+  for(i in 1:nrow(grid))
+  {
+    print(paste0("gridsearch: training with lgb.cv model #", i))
+
+    aModel <- catboost.cv(pool = trainData,
+                          fold_count = PARAM_CV_NFOLD,
+                          stratified = T,
+                          params = list(iterations = PARAM_MAX_ITERATIONS,
+                                        early_stopping_rounds = PARAM_EARLY_STOP,
+                                        use_best_model = T,
+                                        random_seed = as.numeric(PARAM_SEED),
+                                        loss_function = lossFunc,
+                                        custom_loss = custLossFunc, # printing only
+                                        depth = grid[i,"depth"]
+                          )
+    )
+    
+    grid[i,"auc"] <- max(aModel$test.AUC.mean)
+    grid[i,"iterations"] <- as.data.table(aModel)[, .I[test.AUC.mean == max(aModel$test.AUC.mean)]]
+    
+    print(grid)
+  }
+}
