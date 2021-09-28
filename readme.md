@@ -38,23 +38,28 @@ XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.80921 | 0.81233
 * Parameters: https://lightgbm.readthedocs.io/en/latest/Parameters.html
 * R documentation: https://lightgbm.readthedocs.io/en/latest/R/reference/
 * Cross Validation: built-in with lgb.cv()
+* Hyper parameter tuning: https://lightgbm.readthedocs.io/en/latest/Parameters-Tuning.html  
   
 ### CatBoost
 * Parameters: https://catboost.ai/docs/concepts/r-reference_catboost-train.html
 * Cross Validation: built-in with catboost.cv()
+* Hyper parameter tuning: https://catboost.ai/docs/concepts/parameter-tuning.html  
   
 ### XGBoost
 * Parameters: https://xgboost.readthedocs.io/en/latest/parameter.html
 * Cross Validation: built-in with xgb.cv()  
+* Hyper parameter tuning: https://xgboost.readthedocs.io/en/latest/tutorials/param_tuning.html  
   
 ### H2O_rf
 * Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/drf.html
 * Cross Validation: built-in with parameter nfolds  
+* Hyper parameter tuning: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/grid-search.html#grid-search-in-r-and-python  
   
 ### H2O_gbm
 * Parameters: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/gbm.html
 * Cross Validation: built-in with parameter nfolds  
-    
+* Hyper parameter tuning: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/grid-search.html#grid-search-in-r-and-python  
+      
 ## Run on Google Cloud VM - steps (from scrath)
 * Create VM (OS: Ubuntu)
 * Create Firewall rule in GCP (port 8787 for RStudio server; port 54321 / 54322 for H2O)
