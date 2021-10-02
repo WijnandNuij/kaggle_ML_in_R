@@ -16,7 +16,7 @@
 
 ## Kaggle submissions
 ### tabular-playground-series-oct-2021
-odel | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
+model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
 --- | --- | --- | --- | --- | --- | --- | ---
 CatBoost | 20211002_1538.csv | 43min | 3491 | Y | 2 | 0.85606 | 0.85514
 LightGBM | 20211002_1544.csv | 5.6min | 381 | Y | 2 | 0.85479 | 0.85433
