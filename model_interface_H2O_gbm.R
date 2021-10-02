@@ -29,6 +29,7 @@ trainWithCV.H2O_gbm <- function(modelName, trainData, indicesCatCol)
                     score_each_iteration = F,
                     score_tree_interval = 10,
                     model_id = paste0(PARAM_EXPERIMENT_NAME,"_",PARAM_MODEL_NAME,"_",format(Sys.time(), "%Y%m%d_%H%M")),
+                    max_runtime_secs = 60 * 60,
                     verbose = T
                     )
 }
