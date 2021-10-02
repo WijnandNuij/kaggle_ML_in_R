@@ -15,6 +15,14 @@
 [#17](/../../issues/17) - print function for each model with results of cross validation model
 
 ## Kaggle submissions
+### tabular-playground-series-oct-2021
+odel | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
+--- | --- | --- | --- | --- | --- | --- | ---
+CatBoost | 20211002_1538.csv | 43min | 3491 | Y | 2 | 0.85606 | 0.85514
+LightGBM | 20211002_1544.csv | 5.6min | 381 | Y | 2 | 0.85479 | 0.85433
+XGBoost | 20211002_1455.csv | 33min | 82 | Y | 2 | 0.85003 | 0.85037
+H2O_gbm |  |  |  |  | 2 | 0. | 0.
+  
 ### digit-recognizer
 model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
 --- | --- | --- | --- | --- | --- | --- | ---
@@ -22,7 +30,6 @@ CatBoost | 20210925_1724.csv | 15min | 500 | N | 2 | 0.99937 | 0.96639
 H2O_gbm | 20210924_1433.csv | 1.48h | 500 | N | 2| NaN | 0.97460
 LightGBM | 20210924_1123.csv | 11.9min | 412 | Y | 2 | 0.99987 | 0.97896
 XGBoost | 20210924_1111.csv | 1.48h | 461 | Y | 2 | 0.99940 | 0.97564
-  
   
 ### tabular-playground-series-sep-2021
 model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
