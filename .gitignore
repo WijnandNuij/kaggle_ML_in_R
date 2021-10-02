@@ -3,6 +3,7 @@
 .RData
 .Ruserdata
 .Rproj
+blending_input/
 catboost_info/
 data_input/
 data_output/

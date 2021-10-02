@@ -5,19 +5,16 @@ library(data.table)
 
 startTimeScript <- Sys.time()
 
-loadProperties(propertiesPath = "./prop_titanic.properties")
+#loadProperties(propertiesPath = "./prop_titanic.properties")
 #loadProperties(propertiesPath = "./prop_digit-recognizer.properties")
 #loadProperties(propertiesPath = "./prop_tabular-playground-series-sep-2021.properties")
+loadProperties(propertiesPath = "./prop_tabular-playground-series-oct-2021.properties")
 
 initializeLogger(PARAM_EXPERIMENT_NAME = PARAM_EXPERIMENT_NAME)
 
 # the code
 trainDT_source <- fread(file = PARAM_PATH_TRAIN, stringsAsFactors = T, verbose = F)
 testDT_source <- fread(file = PARAM_PATH_TEST, stringsAsFactors = T, verbose = F)
-
-# Feature engineering: add feature numNA
-#addNumNAPerRow(aDT = trainDT_source)
-#addNumNAPerRow(aDT = testDT_source)
 
 # Feature engineering: fill NA with mean (per column)
 #fillNAwithMean(aDT = trainDT_source)
