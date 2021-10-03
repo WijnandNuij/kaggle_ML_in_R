@@ -22,6 +22,7 @@ CatBoost | 20211002_1538.csv | 43min | 3491 | Y | 2 | 0.85606 | 0.85514
 LightGBM | 20211002_1544.csv | 5.6min | 381 | Y | 2 | 0.85479 | 0.85433
 XGBoost | 20211002_1455.csv | 33min | 82 | Y | 2 | 0.85003 | 0.85037
 H2O_gbm |  |  |  |  | 2 | 0. | 0.
+H2O_rf |  |  |  |  | 2 | 0. | 0.
   
 ### digit-recognizer
 model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
@@ -77,8 +78,7 @@ XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.80921 | 0.81233
 * Set root password with sudo passwd
 * Create user with sudo adduser
 * Create personal token on Github.com --> Settings --> Developer Settings --> Personal access tokens
-* Git clone https://github.com/WijnandNuij/Kaggle_Tab_sep2021
-* Login Rstudio server on http://[external_IP]:8787  
+* Git clone https://github.com/WijnandNuij/MachineLearning_Framework
 * sudo apt-get install python3-pip
 * non-root: pip install kaggle
 * Create Kaggle API token via https://www.kaggle.com/ --> Account
@@ -88,8 +88,8 @@ XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.80921 | 0.81233
 * Dowload data with: kaggle competitions download [competition_name]
 * install R packages: R --> install.packages("data.table") etc.
 * install java (for H2O): sudo apt-get install default-jre
-* start h2o (outside R) with: java -Xmx24G -jar /home/wijnand/R/x86_64-pc-linux-gnu-library/3.6/h2o/java/h2o.jar &
 * submit to kaggle command: kaggle competitions submit digit-recognizer -f [submission_file].csv -m "submission explain"
 * change timezone: sudo timedatectl set-timezone Europe/Amsterdam  
-  
+* Login Rstudio server on http://[external_IP]:8787  
+* start h2o (outside R) with: java -Xmx24G -jar /home/wijnand/R/x86_64-pc-linux-gnu-library/3.6/h2o/java/h2o.jar >/dev/null &  
   
