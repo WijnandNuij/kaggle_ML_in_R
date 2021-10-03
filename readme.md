@@ -83,7 +83,7 @@ XGBoost | 20210926_1059.csv | 21min | 66 | Y | 2 | 0.80921 | 0.81233
 * non-root: pip install kaggle
 * Create Kaggle API token via https://www.kaggle.com/ --> Account
 * create file and add token to ./Kaggle/kaggle.json
-* add libraries to path with: export PATH="$HOME/.local/bin:$PATH"
+* Add libraries to path by adding to .bashrc : export PATH="$HOME/.local/bin:$PATH"
 * kaggle competitions list
 * Dowload data with: kaggle competitions download [competition_name]
 * install R packages: R --> install.packages("data.table") etc.
