@@ -6,6 +6,7 @@ source("model_interface_CatBoost.R")
 source("model_interface_XGBoost.R")
 source("model_interface_H2O_rf.R")
 source("model_interface_H2O_gbm.R")
+source("model_interface_H2O_automl.R")
 
 prepData <- function(modelName, aDT, aLabel, indicesCatCol)
 {
