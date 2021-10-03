@@ -21,7 +21,7 @@ model | filedate | runtime | rounds | early_stop | cv | valid-auc | leaderboard
 CatBoost | 20211002_1538.csv | 43min | 3491 | Y | 2 | 0.85606 | 0.85514
 LightGBM | 20211002_1544.csv | 5.6min | 381 | Y | 2 | 0.85479 | 0.85433
 XGBoost | 20211002_1455.csv | 33min | 82 | Y | 2 | 0.85003 | 0.85037
-H2O_gbm |  |  |  |  | 2 | 0. | 0.
+H2O_gbm | 20211003_1034.csv | 1.2h | 303 | Y | 2 | 0.85410 | 0.85344
 H2O_rf |  |  |  |  | 2 | 0. | 0.
   
 ### digit-recognizer
