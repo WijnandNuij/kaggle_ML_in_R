@@ -4,6 +4,7 @@ Collection of Kaggle Machine Learning projects in R, consolidated from earlier s
 
 ## Projects
 
+- [MachineLearning_Framework](./MachineLearning_Framework/) — Generic R ML framework supporting LightGBM, CatBoost, XGBoost, and H2O
 - [ML_ads](./ML_ads/) — Kaggle Display Advertising / Ads CTR competition
 - [ML_Africa](./ML_Africa/) — Kaggle Africa Soil Property Prediction competition
 - [ML_BikeDemand](./ML_BikeDemand/) — Kaggle Bike Sharing Demand competition
